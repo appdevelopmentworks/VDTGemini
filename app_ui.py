@@ -65,17 +65,26 @@ class AppUI:
         entry.grid(row=row_offset + 1, column=0, padx=20, pady=(0, 10), sticky="ew")
         entry.bind("<KeyRelease>", lambda event, sk=setting_key: self._on_api_key_change(event, sk))
         
-        self.api_key_widgets[api_name] = {"label": label, "entry": entry, "setting_key": setting_key}
+        self.api_key_widgets[api_name] = {
+            "label": label,
+            "entry": entry,
+            "setting_key": setting_key,
+            "label_grid_info": {"row": row_offset, "column": 0, "padx": 20, "pady": (10, 0), "sticky": "w"},
+            "entry_grid_info": {"row": row_offset + 1, "column": 0, "padx": 20, "pady": (0, 10), "sticky": "ew"}
+        }
 
     def _update_api_key_widget_visibility(self):
         current_translator_api = self.settings_manager.get_setting("translator_api")
         for api_name, widgets in self.api_key_widgets.items():
-            if current_translator_api == api_name:
-                widgets["label"].grid()
-                widgets["entry"].grid()
-            else:
-                widgets["label"].grid_remove()
-                widgets["entry"].grid_remove()
+            try:
+                if current_translator_api == api_name:
+                    widgets["label"].grid(**widgets["label_grid_info"])
+                    widgets["entry"].grid(**widgets["entry_grid_info"])
+                else:
+                    widgets["label"].grid_forget()
+                    widgets["entry"].grid_forget()
+            except Exception as e:
+                print(f"Error updating visibility for {api_name}: {e}")
 
     def create_translation_widgets(self):
         self.translator_label = customtkinter.CTkLabel(self.tab_view.tab("翻訳と音声"), text="翻訳API:")
