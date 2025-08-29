@@ -1,0 +1,11 @@
+customtkinter
+yt-dlp
+ffmpeg-python
+openai-whisper
+deepl
+requests
+pyinstaller
+google-generativeai
+openai
+groq
+httpx>=0.28.1
